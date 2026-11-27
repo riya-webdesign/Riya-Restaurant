@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Riya Veg Restaurant</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+    <link rel="stylesheet" href="/riya.css">
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark shadow-sm px-4 py-3"> 
+    <!-- Logo -->
+    <img src="riya logo.jpg.jpeg" width="50px" height="50px">
+    <div style="font-family:segeo print;"><b>Riya veg Restaurant</b></div>
+    <!--Location-->
+    <div class="ms-4">
+        <select class="form-select">
+            <option>Select Location</option>
+            <option>Vijayawada</option>
+            <option>visakhapatnam</option>
+            <option>guntur</option>
+            <option>Hyderabad</option>
+        </select>
+    </div>
+    <!--Search-->
+    <div class="mx-auto" style="width:40%;">
+        <div class="input-group">
+            <input type="text"
+                   class="form-control"
+                   placeholder="Search food restaurant">
+            <button class="btn btn-warning">
+                <i class="bi bi-search"></i>
+            </button>
+        </div>
+    </div>
+
+    <!-- Right Side -->
+    <div class="d-flex align-items-center gap-3">
+
+        <button class="btn btn-outline-light position-relative"
+                onclick="toggleCart()">
+
+            <i class="bi bi-cart3 fs-5"></i>
+
+            <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger"
+                  id="count">
+                0
+            </span>
+
+        </button>
+
+        <button class="btn btn-outline-warning"
+                onclick="openLogin()">
+            Login
+        </button>
+
+        <button class="btn btn-warning text-dark fw-semibold"
+                onclick="openSignup()">
+            Sign Up
+        </button>
+
+    </div>
+
+</nav>
+
+<div id="loginBox" class="popup-box">
+
+    <h4 class="text-center mb-3">Welcome Back</h4>
+
+    <input type="email"
+           class="form-control mb-3"
+           placeholder="Email">
+
+    <input type="password"
+           class="form-control mb-3"
+           placeholder="Password">
+
+    <button class="btn btn-warning w-100 mb-2">
+        Login
+    </button>
+
+    <button class="btn btn-light w-100"
+            onclick="closeLogin()">
+        Close
+    </button>
+
+</div>
+
+<div id="signupBox" class="popup-box">
+
+    <h4 class="text-center mb-3">
+        Create Account
+    </h4>
+
+    <input type="text"
+           class="form-control mb-3"
+           placeholder="Full Name">
+
+    <input type="email"
+           class="form-control mb-3"
+           placeholder="Email">
+
+    <input type="password"
+           class="form-control mb-3"
+           placeholder="Password">
+
+    <button class="btn btn-warning w-100 mb-2">
+        Create Account
+    </button>
+
+    <button class="btn btn-light w-100"
+            onclick="closeSignup()">
+        Close
+    </button>
+
+</div>
+
+
+
+<div class="hero">
+    <h1>Delicious Food Delivered Fast</h1>
+    <p>Search for your favourite food</p>
+</div>
+
+<div class="grid">
+<div class="card">
+<img src="https://c.ndtvimg.com/2024-07/9fe2b05g_paneer-tikka_625x300_01_July_24.jpg">
+<div class="p-2">
+<h5>Paneer Tikka</h5>
+<p class="price">₹120</p>
+<button class="btn btn-danger w-100" onclick="add('Burger',120)">Add</button>
+</div>
+</div>
+
+<div class="card">
+<img src="https://images.jdmagicbox.com/justdial/icons/website/dishes/mushroom_biryani.jpg">
+<div class="p-2">
+<h5>Mushroom Biriyani</h5>
+<p class="price">₹250</p>
+<button class="btn btn-danger w-100" onclick="add('Pizza',250)">Add</button>
+</div>
+</div>
+
+<div class="card">
+<img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSnVho7DfDX91BYBy45_lqaKgBEaL_qVYFebAGy0O8p5s7XW94A5kPFrnMs&s=10">
+<div class="p-2">
+<h5>Veg Fried Rice</h5>
+<p class="price">₹140</p>
+<button class="btn btn-danger w-100" onclick="add('Noodles',140)">Add</button>
+</div>
+</div>
+
+<div class="card">
+<img src="https://tse3.mm.bing.net/th/id/OIP.iyxsLbzbQepMmNk1NZCrxgHaEQ?pid=Api&P=0&h=180">
+<div class="p-2">
+<h5>Ice Cream</h5>
+<p class="price">₹90</p>
+<button class="btn btn-danger w-100" onclick="add('Ice Cream',90)">Add</button>
+</div>
+</div>
+
+<div class="card">
+<img src="https://spicesixtysix.com/uploads/media/2026/06/2ba724391925329eec2d.jpg">
+<div class="p-2">
+<h5>Butter Naan</h5>
+<p class="price">₹180</p>
+<button class="btn btn-danger w-100" onclick="add('Pasta',180)">Add</button>
+</div>
+</div>
+
+<div class="card">
+<img src="https://homecookingshow.in/wp-content/uploads/2025/03/veg-dum-briyani-819x1024.webp">
+<div class="p-2">
+<h5>Veg Dum Biryani</h5>
+<p class="price">₹220</p>
+<button class="btn btn-danger w-100" onclick="add('Biryani',220)">Add</button>
+</div>
+</div>
+
+<div class="card">
+<img src="https://www.indianhealthyrecipes.com/wp-content/uploads/2022/03/veg-grilled-sandwich-recipe.jpg">
+<div class="p-2">
+<h5>Veg Sandwich</h5>
+<p class="price">₹110</p>
+<button class="btn btn-danger w-100" onclick="add('Sandwich',110)">Add</button>
+</div>
+</div>
+
+<div class="card">
+<img src="https://tse4.mm.bing.net/th/id/OIP.UxQaq63O9BnEfnz4GxeMvgHaEK?pid=Api&P=0&h=180">
+<div class="p-2">
+<h5>Fries</h5>
+<p class="price">₹50</p>
+<button class="btn btn-danger w-100" onclick="add('Fries',90)">Add</button>
+</div>
+</div>
+
+<div class="card">
+<img src="https://www.seattlegarden.in/image/restaurant/mushroom-65.jpg">
+<div class="p-2">
+<h5>Mushroom 65</h5>
+<p class="price">₹160</p>
+<button class="btn btn-danger w-100" onclick="add('Tacos',160)">Add</button>
+</div>
+</div>
+
+<div class="card">
+<img src="https://thumbs.dreamstime.com/b/delicious-veg-spring-roll-wrap-aka-franky-filled-paneer-veggies-wrapped-chapati-roti-served-tomato-ketchup-399581036.jpg">
+<div class="p-2">
+<h5>Veg Shawarma</h5>
+<p class="price">₹150</p>
+<button class="btn btn-danger w-100" onclick="add('Shawarma',150)">Add</button>
+</div>
+</div>
+
+<div class="card">
+<img src="https://img.freepik.com/premium-photo/cold-coke-glass_746565-27227.jpg">
+<div class="p-2">
+<h5>Cold Drink</h5>
+<p class="price">₹60</p>
+<button class="btn btn-danger w-100" onclick="add('Cold Drink',60)">Add</button>
+</div>
+</div>
+
+<div class="card">
+<img src="https://rachnas-kitchen.com/wp-content/uploads/2017/07/rasmalai-2-e1505245876472-gpo.jpg">
+<div class="p-2">
+<h5>Rasmalai</h5>
+<p class="price">₹180</p>
+<button class="btn btn-danger w-100" onclick="add('Cake',300)">Add</button>
+</div>
+</div>
+
+</div>
+
+<div class="cart-box" id="cartBox">
+<h5>Cart Items</h5>
+<div id="items"></div>
+<hr>
+<b>Total: ₹<span id="total">0</span></b>
+<button class="btn btn-success w-100 mt-2" onclick="checkout()">Checkout 🛍️</button>
+</div>
+
+<footer>
+
+    <div class="footer-grid">
+
+        <div class="footer-section">
+            <h2>FoodVerse</h2>
+            <p>
+                Bringing your favorite meals from the best restaurants
+                straight to your doorstep. Fast delivery, fresh food,
+                and secure payments—all in one place.
+            </p>
+        </div>
+
+        <div class="footer-section">
+            <h3>Explore</h3>
+            <ul>
+                <li>Home</li>
+                <li>Menu</li>
+                <li>Popular Foods</li>
+                <li>Cart</li>
+                <li>Favorites</li>
+            </ul>
+        </div>
+
+        <div class="footer-section">
+            <h3>Customer Care</h3>
+            <ul>
+                <li>Help Center</li>
+                <li>Privacy Policy</li>
+                <li>Terms & Conditions</li>
+                <li>Refund Policy</li>
+                <li>Track Order</li>
+            </ul>
+        </div>
+
+        <div class="footer-section">
+            <h3>Contact</h3>
+            <p>Andhra Pradesh, India</p>
+            <p>+91 9876543210</p>
+            <p>support@foodverse.com</p>
+            <p>9:00 AM – 11:00 PM</p>
+
+            <div class="social-icons">
+                <span class="bi bi-instagram"></span>
+                <span class="bi bi-youtube"></span>
+                <span class="bi bi-twitter"></span>
+                <span class="bi bi-google-play"></span>
+            </div>
+        </div>
+
+    </div>
+
+    <hr>
+
+    <div class="footer-bottom">
+        <p>© 2026 FoodVerse. All Rights Reserved.</p>
+        <p>Made with love for Food Lovers.</p>
+    </div>
+
+</footer>
+
+    <script src="/riya.js"></script>
+</body>
+</html>
